@@ -2,6 +2,8 @@
 
 F1HubTr, Formula 1 severler için geliştirilmiş, canlı yarış takipleri, güncel sürücü ve takım puan durumları, pist detayları ve anlık F1 haberlerini barındıran çift dilli (TR/EN) interaktif bir web kontrol panelidir (dashboard).
 
+**Canlı Demo:** [https://f1hubtr.netlify.app/](https://f1hubtr.netlify.app/)
+
 ---
 
 ## 🌟 Özellikler (Features)
