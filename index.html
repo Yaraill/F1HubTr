@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Merkezi | Canlı İstatistik ve Pistler</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects"></div>
+    <nav class="navbar glass">
+        <a href="#" class="logo" onclick="document.querySelector('[data-target=dashboard]').click(); return false;">
+            🏎️ <span class="f1-red">F1</span> Merkezi
+        </a>
+        <div class="lang-switcher">
+            <a href="index.html" class="active">🇹🇷 TR</a> | 
+            <a href="index-en.html">🇬🇧 EN</a>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-target="dashboard">Ana Sayfa</a></li>
+            <li><a href="#" data-target="circuits">Pistler</a></li>
+            <li><a href="#" data-target="standings">Puan Durumu</a></li>
+        </ul>
+    </nav>
+
+    <main id="app-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="page-section active">
+            <div class="dashboard-layout">
+                <!-- Main Content Column -->
+                <div class="main-column">
+                    <!-- Next Race Card -->
+                    <div class="card next-race-card glass clickable" id="next-race-clickable" title="Hafta sonu detayları için tıklayın">
+                        <div class="next-race-header">
+                            <h2>Sıradaki Yarış</h2>
+                            <div class="weather-tires">
+                                <span class="badge weather" id="next-race-weather">Tahmini Hava: Yükleniyor...</span>
+                                <span class="badge tires" id="next-race-tires">Yükleniyor...</span>
+                            </div>
+                        </div>
+                        <div class="race-info">
+                            <h3 id="next-race-name">Yükleniyor...</h3>
+                            <p id="next-race-date">--</p>
+                        </div>
+                        <div class="countdown" id="countdown">
+                            <div class="time-box"><span id="days">00</span><small>Gün</small></div>
+                            <div class="time-box"><span id="hours">00</span><small>Saat</small></div>
+                            <div class="time-box"><span id="mins">00</span><small>Dakika</small></div>
+                            <div class="time-box"><span id="secs">00</span><small>Saniye</small></div>
+                        </div>
+                    </div>
+
+                    <!-- Highlights & Team Radio -->
+                    <div class="highlights-grid">
+                        <div class="highlight-card glass">
+                            <h3>🏆 Son Yarış Podyumu (<span id="podium-race-name">--</span>)</h3>
+                            <div id="podium-results" class="podium-container">
+                                <!-- Podium JS injected -->
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card glass">
+                            <h3>⭐ Öne Çıkanlar</h3>
+                            <div class="badge-list">
+                                <div class="highlight-badge">
+                                    <small>Günün Pilotu</small>
+                                    <strong id="dotd">Lando Norris</strong>
+                                </div>
+                                <div class="highlight-badge">
+                                    <small>En Hızlı Tur</small>
+                                    <strong id="fastest-lap">Max Verstappen</strong>
+                                    <span class="lap-time" id="fastest-time">1:13.456</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-card glass team-radio">
+                            <h3>📻 Haftanın Telsizi</h3>
+                            <div class="radio-player">
+                                <div class="radio-wave" id="radio-wave"></div>
+                                <p id="radio-text">"Haha, yes guys! Simply lovely."</p>
+                                <small id="radio-author">- Max Verstappen, Spa</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest News -->
+                    <div class="news-section">
+                        <h2>Son Haberler</h2>
+                        <div class="news-grid" id="news-grid">
+                            <!-- News JS injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Column (Standings) -->
+                <div class="sidebar-column">
+                    <!-- Driver Standings Summary -->
+                    <div class="card standings-summary glass">
+                        <h2>Pilotlar (İlk 5)</h2>
+                        <ul id="driver-summary-list" class="standings-list">
+                            <li>Yükleniyor...</li>
+                        </ul>
+                    </div>
+
+                     <!-- Constructor Standings Summary -->
+                    <div class="card standings-summary glass">
+                        <h2>Takımlar (İlk 5)</h2>
+                        <ul id="constructor-summary-list" class="standings-list">
+                            <li>Yükleniyor...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Circuits Section -->
+        <section id="circuits" class="page-section">
+            <h1 class="section-title">2026 Sezonu Pistleri</h1>
+            <div class="circuit-grid" id="circuit-grid">
+                <!-- Circuits will be injected here -->
+            </div>
+        </section>
+
+        <!-- Full Standings Section -->
+        <section id="standings" class="page-section">
+            <h1 class="section-title">Genel Puan Durumu</h1>
+            <div class="full-standings-grid">
+                <div class="glass full-table-container">
+                    <h2>Sürücüler Şampiyonası</h2>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Poz</th>
+                                <th>Pilot</th>
+                                <th>Takım</th>
+                                <th>Puan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-driver-table">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="glass full-table-container">
+                    <h2>Takımlar Şampiyonası</h2>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Poz</th>
+                                <th>Takım</th>
+                                <th>Puan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-constructor-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🏎️ <strong>F1 Merkezi</strong> — Formula 1 hayranları için canlı istatistik ve yarış takip platformu.</p>
+        <p>Bu site resmi bir Formula 1 ürünü değildir. Tüm veriler açık kaynaklı API'lerden sağlanmaktadır.<br>Formula 1®, FIA Formula One World Championship Limited'in tescilli markasıdır.</p>
+        <p>Tasarım & Geliştirme: <strong>Yaraill</strong> | © 2025</p>
+        <div class="footer-links">
+            <a href="https://www.formula1.com" target="_blank">formula1.com</a>
+            <a href="https://www.fia.com" target="_blank">fia.com</a>
+        </div>
+    </footer>
+
+    <!-- Circuit Detail Modal -->
+    <div id="circuit-modal" class="modal">
+        <div class="modal-content glass modal-large">
+            <span class="close-btn modal-close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-circuit-name">Pist Adı</h2>
+                <p id="modal-circuit-country">Ülke</p>
+            </div>
+            <div class="modal-body">
+                <div class="circuit-image-container large-map">
+                    <img id="modal-circuit-image" src="" alt="Pist Haritası">
+                </div>
+                <div class="circuit-stats-grid">
+                    <div class="stat-box">
+                        <small>Uzunluk</small>
+                        <strong id="modal-circuit-length">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Virajlar</small>
+                        <strong id="modal-circuit-corners">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>İkonik Viraj</small>
+                        <strong id="modal-famous-corner">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Maksimum Hız</small>
+                        <strong id="modal-top-speed">--</strong>
+                    </div>
+                </div>
+                <!-- Weekend Schedule Container (Hidden by default, shown for Next Race) -->
+                <div id="weekend-schedule-box" class="schedule-box" style="display: none;">
+                    <h3>Hafta Sonu Programı</h3>
+                    <ul class="schedule-list" id="schedule-list">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driver Profile Modal -->
+    <div id="driver-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <span class="close-btn driver-modal-close">&times;</span>
+            <div class="driver-profile-header">
+                <img id="driver-photo" src="" alt="Pilot Resmi" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid var(--f1-red); margin-bottom: 1rem;">
+                <h2 id="driver-name" class="f1-red">Pilot Adı</h2>
+                <h3 id="driver-team" style="color: var(--text-muted);">Takım</h3>
+            </div>
+            <div class="circuit-stats-grid" style="margin-top: 1.5rem;">
+                <div class="stat-box">
+                    <small>Numara</small>
+                    <strong id="driver-number">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Yaş</small>
+                    <strong id="driver-age">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Galibiyet</small>
+                    <strong id="driver-wins">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Podyum</small>
+                    <strong id="driver-podiums">--</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Profile Modal -->
+    <div id="team-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <span class="close-btn team-modal-close">&times;</span>
+            <div class="driver-profile-header">
+                <img id="team-logo" src="" alt="Takım Logosu" style="height: 100px; object-fit: contain; margin-bottom: 1rem;">
+                <h2 id="team-name" class="f1-red">Takım Adı</h2>
+                <h3 id="team-base" style="color: var(--text-muted);">Merkez</h3>
+            </div>
+            <div class="circuit-stats-grid" style="margin-top: 1.5rem;">
+                <div class="stat-box">
+                    <small>Şampiyonluk</small>
+                    <strong id="team-championships">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Son Şamp.</small>
+                    <strong id="team-last-champion">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Galibiyet</small>
+                    <strong id="team-wins">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Pole</small>
+                    <strong id="team-poles">--</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

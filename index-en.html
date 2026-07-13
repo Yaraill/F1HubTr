@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Hub | Live Stats & Circuits</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects"></div>
+    <nav class="navbar glass">
+        <a href="#" class="logo" onclick="document.querySelector('[data-target=dashboard]').click(); return false;">
+            🏎️ <span class="f1-red">F1</span> Hub
+        </a>
+        <div class="lang-switcher">
+            <a href="index.html">🇹🇷 TR</a> | 
+            <a href="index-en.html" class="active">🇬🇧 EN</a>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-target="dashboard">Home</a></li>
+            <li><a href="#" data-target="circuits">Circuits</a></li>
+            <li><a href="#" data-target="standings">Standings</a></li>
+        </ul>
+    </nav>
+
+    <main id="app-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="page-section active">
+            <div class="dashboard-layout">
+                <!-- Main Content Column -->
+                <div class="main-column">
+                    <!-- Next Race Card -->
+                    <div class="card next-race-card glass clickable" id="next-race-clickable" title="Click for weekend details">
+                        <div class="next-race-header">
+                            <h2>Next Race</h2>
+                            <div class="weather-tires">
+                                <span class="badge weather" id="next-race-weather">Est. Weather: Loading...</span>
+                                <span class="badge tires" id="next-race-tires">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="race-info">
+                            <h3 id="next-race-name">Loading...</h3>
+                            <p id="next-race-date">--</p>
+                        </div>
+                        <div class="countdown" id="countdown">
+                            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+                            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+                            <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+                            <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+                        </div>
+                    </div>
+
+                    <!-- Highlights & Team Radio -->
+                    <div class="highlights-grid">
+                        <div class="highlight-card glass">
+                            <h3>🏆 Last Race Podium (<span id="podium-race-name">--</span>)</h3>
+                            <div id="podium-results" class="podium-container">
+                                <!-- Podium JS injected -->
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card glass">
+                            <h3>⭐ Highlights</h3>
+                            <div class="badge-list">
+                                <div class="highlight-badge">
+                                    <small>Driver of the Day</small>
+                                    <strong id="dotd">Lando Norris</strong>
+                                </div>
+                                <div class="highlight-badge">
+                                    <small>Fastest Lap</small>
+                                    <strong id="fastest-lap">Max Verstappen</strong>
+                                    <span class="lap-time" id="fastest-time">1:13.456</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-card glass team-radio">
+                            <h3>📻 Team Radio</h3>
+                            <div class="radio-player">
+                                <div class="radio-wave" id="radio-wave"></div>
+                                <p id="radio-text">"Haha, yes guys! Simply lovely."</p>
+                                <small id="radio-author">- Max Verstappen, Spa</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest News -->
+                    <div class="news-section">
+                        <h2>Latest News</h2>
+                        <div class="news-grid" id="news-grid">
+                            <!-- News JS injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Column (Standings) -->
+                <div class="sidebar-column">
+                    <!-- Driver Standings Summary -->
+                    <div class="card standings-summary glass">
+                        <h2>Drivers (Top 5)</h2>
+                        <ul id="driver-summary-list" class="standings-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+
+                     <!-- Constructor Standings Summary -->
+                    <div class="card standings-summary glass">
+                        <h2>Teams (Top 5)</h2>
+                        <ul id="constructor-summary-list" class="standings-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Circuits Section -->
+        <section id="circuits" class="page-section">
+            <h1 class="section-title">2026 Season Circuits</h1>
+            <div class="circuit-grid" id="circuit-grid">
+                <!-- Circuits will be injected here -->
+            </div>
+        </section>
+
+        <!-- Full Standings Section -->
+        <section id="standings" class="page-section">
+            <h1 class="section-title">Overall Standings</h1>
+            <div class="full-standings-grid">
+                <div class="glass full-table-container">
+                    <h2>Drivers Championship</h2>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Driver</th>
+                                <th>Team</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-driver-table">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="glass full-table-container">
+                    <h2>Constructors Championship</h2>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Team</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-constructor-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🏎️ <strong>F1 Hub</strong> — Live stats & race tracking platform for Formula 1 fans.</p>
+        <p>This is not an official Formula 1 product. All data is sourced from open-source APIs.<br>Formula 1® is a registered trademark of FIA Formula One World Championship Limited.</p>
+        <p>Design & Development: <strong>Yaraill</strong> | © 2025</p>
+        <div class="footer-links">
+            <a href="https://www.formula1.com" target="_blank">formula1.com</a>
+            <a href="https://www.fia.com" target="_blank">fia.com</a>
+        </div>
+    </footer>
+
+    <!-- Circuit Detail Modal -->
+    <div id="circuit-modal" class="modal">
+        <div class="modal-content glass modal-large">
+            <span class="close-btn modal-close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-circuit-name">Circuit Name</h2>
+                <p id="modal-circuit-country">Country</p>
+            </div>
+            <div class="modal-body">
+                <div class="circuit-image-container large-map">
+                    <img id="modal-circuit-image" src="" alt="Circuit Map">
+                </div>
+                <div class="circuit-stats-grid">
+                    <div class="stat-box">
+                        <small>Length</small>
+                        <strong id="modal-circuit-length">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Corners</small>
+                        <strong id="modal-circuit-corners">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Famous Corner</small>
+                        <strong id="modal-famous-corner">--</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Top Speed</small>
+                        <strong id="modal-top-speed">--</strong>
+                    </div>
+                </div>
+                <!-- Weekend Schedule Container (Hidden by default, shown for Next Race) -->
+                <div id="weekend-schedule-box" class="schedule-box" style="display: none;">
+                    <h3>Weekend Schedule</h3>
+                    <ul class="schedule-list" id="schedule-list">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driver Profile Modal -->
+    <div id="driver-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <span class="close-btn driver-modal-close">&times;</span>
+            <div class="driver-profile-header">
+                <img id="driver-photo" src="" alt="Driver Photo" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid var(--f1-red); margin-bottom: 1rem;">
+                <h2 id="driver-name" class="f1-red">Driver Name</h2>
+                <h3 id="driver-team" style="color: var(--text-muted);">Team</h3>
+            </div>
+            <div class="circuit-stats-grid" style="margin-top: 1.5rem;">
+                <div class="stat-box">
+                    <small>Number</small>
+                    <strong id="driver-number">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Age</small>
+                    <strong id="driver-age">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Wins</small>
+                    <strong id="driver-wins">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Podiums</small>
+                    <strong id="driver-podiums">--</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Profile Modal -->
+    <div id="team-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <span class="close-btn team-modal-close">&times;</span>
+            <div class="driver-profile-header">
+                <img id="team-logo" src="" alt="Team Logo" style="height: 100px; object-fit: contain; margin-bottom: 1rem;">
+                <h2 id="team-name" class="f1-red">Team Name</h2>
+                <h3 id="team-base" style="color: var(--text-muted);">Base</h3>
+            </div>
+            <div class="circuit-stats-grid" style="margin-top: 1.5rem;">
+                <div class="stat-box">
+                    <small>Championships</small>
+                    <strong id="team-championships">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Last Champ.</small>
+                    <strong id="team-last-champion">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Wins</small>
+                    <strong id="team-wins">--</strong>
+                </div>
+                <div class="stat-box">
+                    <small>Poles</small>
+                    <strong id="team-poles">--</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
