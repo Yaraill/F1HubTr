@@ -1,6 +1,6 @@
 const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
     ? 'http://localhost:3000/api' 
-    : 'https://RENDER_APP_NAME.onrender.com/api'; // TODO: Replace RENDER_APP_NAME with actual Render URL
+    : 'https://f1hubtr.onrender.com'; // TODO: Replace RENDER_APP_NAME with actual Render URL
 
 let fullCalendar = [];
 
